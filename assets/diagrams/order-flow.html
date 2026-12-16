@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order placement and live events</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --ink: #1f2328; --muted: #59636e; --edge: #59636e; --box: #8c959f; --group: #d1d9e0; --groupfill: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --ink: #f0f6fc; --muted: #9198a1; --edge: #9198a1; --box: #656c76; --group: #3d444d; --groupfill: #151b23; --accent: #4493f8; } }
+html, body { margin: 0; background: var(--bg); }
+main { max-width: 707px; margin: 0 auto; }
+svg { display: block; width: 100%; height: auto; }
+text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); }
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.muted { fill: var(--muted); }
+.accent-text { fill: var(--accent); }
+.bg, .halo { fill: var(--bg); }
+.node { fill: var(--bg); stroke-width: 1.25; }
+.node.box { stroke: var(--box); }
+.node.accent { stroke: var(--accent); stroke-width: 2; }
+.group { fill: var(--groupfill); stroke: var(--group); }
+.boundary { fill: none; stroke: var(--box); stroke-dasharray: 6 6; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+.edge.accent { stroke: var(--accent); stroke-width: 2; }
+.edge.dashed { stroke-dasharray: 6 5; }
+.lifeline { fill: none; stroke: var(--group); stroke-dasharray: 4 5; }
+.tip { fill: var(--edge); }
+.tip-accent { fill: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 707 362" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Order placement and live events</title>
+<desc id="diagram-desc">The dashboard subscribes to order events and posts an order. The Dream server submits to the matching engine and returns the order ID and initial fill quantity. Book and trades arrive over the event stream.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="tip" d="M0,0 L10,5 L0,10 Z"/></marker>
+<marker id="arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="tip-accent" d="M0,0 L10,5 L0,10 Z"/></marker>
+</defs>
+<rect class="bg" width="707" height="362"/>
+<rect class="node box" x="25.0" y="16" width="206" height="42" rx="6"/>
+<text x="128" y="42" font-size="16" text-anchor="middle" font-weight="600">Dashboard</text>
+<rect class="node box" x="255.0" y="16" width="206" height="42" rx="6"/>
+<text x="358" y="42" font-size="16" text-anchor="middle" font-weight="600">Dream server</text>
+<rect class="node box" x="485.0" y="16" width="206" height="42" rx="6"/>
+<text x="588" y="42" font-size="16" text-anchor="middle" font-weight="600">Matching engine</text>
+<path class="lifeline" d="M128,58 V346"/>
+<path class="lifeline" d="M358,58 V346"/>
+<path class="lifeline" d="M588,58 V346"/>
+<path class="edge" d="M128,98 L358,98" marker-end="url(#arrow)"/>
+<rect class="halo" x="192.03" y="77" width="101.94" height="19"/>
+<text x="243" y="90" font-size="14" class="label mono" text-anchor="middle">GET /events</text>
+<path class="edge accent" d="M128,142 L358,142" marker-end="url(#arrow-accent)"/>
+<rect class="halo" x="192.03" y="121" width="101.94" height="19"/>
+<text x="243" y="134" font-size="14" class="label accent-text mono" text-anchor="middle">POST /order</text>
+<path class="edge" d="M358,186 L588,186" marker-end="url(#arrow)"/>
+<rect class="halo" x="413.49" y="165" width="119.02" height="19"/>
+<text x="473" y="178" font-size="14" class="label mono" text-anchor="middle">Engine.submit</text>
+<path class="edge dashed" d="M588,230 L358,230" marker-end="url(#arrow)"/>
+<rect class="halo" x="406.28" y="209" width="133.44" height="19"/>
+<text x="473" y="222" font-size="14" class="label" text-anchor="middle">Result and fills</text>
+<path class="edge dashed" d="M358,274 L128,274" marker-end="url(#arrow)"/>
+<rect class="halo" x="176.28" y="253" width="133.44" height="19"/>
+<text x="243" y="266" font-size="14" class="label" text-anchor="middle">ID and fill size</text>
+<path class="edge accent dashed" d="M358,318 L128,318" marker-end="url(#arrow-accent)"/>
+<rect class="halo" x="148.84" y="297" width="188.32" height="19"/>
+<text x="243" y="310" font-size="14" class="label accent-text" text-anchor="middle">Book updates and trades</text>
+</svg>
+</main>
+<script type="application/json" id="diagram-spec">
+{
+  "title": "Order placement and live events",
+  "desc": "The dashboard subscribes to order events and posts an order. The Dream server submits to the matching engine and returns the order ID and initial fill quantity. Book and trades arrive over the event stream.",
+  "width": 720,
+  "sequence": {
+    "spacing": 230,
+    "x0": 25,
+    "top": 16,
+    "step": 44,
+    "participants": [
+      {
+        "id": "dashboard",
+        "label": "Dashboard"
+      },
+      {
+        "id": "server",
+        "label": "Dream server"
+      },
+      {
+        "id": "engine",
+        "label": "Matching engine"
+      }
+    ],
+    "messages": [
+      {
+        "from": "dashboard",
+        "to": "server",
+        "label": "GET /events",
+        "mono": true
+      },
+      {
+        "from": "dashboard",
+        "to": "server",
+        "label": "POST /order",
+        "mono": true,
+        "accent": true
+      },
+      {
+        "from": "server",
+        "to": "engine",
+        "label": "Engine.submit",
+        "mono": true
+      },
+      {
+        "from": "engine",
+        "to": "server",
+        "label": "Result and fills",
+        "dashed": true
+      },
+      {
+        "from": "server",
+        "to": "dashboard",
+        "label": "ID and fill size",
+        "dashed": true
+      },
+      {
+        "from": "server",
+        "to": "dashboard",
+        "label": "Book updates and trades",
+        "dashed": true,
+        "accent": true
+      }
+    ]
+  }
+}
+</script>
+</body>
+</html>
