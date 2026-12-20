@@ -28,7 +28,6 @@ The dashboard sends orders over HTTP and receives book snapshots and fills over 
   <img src="assets/diagrams/order-flow.png" alt="The dashboard subscribes to events and posts an order. The Dream server submits it to the matching engine and returns the order ID and immediate fill quantity. Book updates and trades arrive over the event stream." width="707">
 </picture>
 
-[Diagram source](assets/diagrams/order-flow.html)
 
 The [engine](lib/) supports limit, market and iceberg orders with pre-trade checks. Immediate-or-cancel (IOC) fills what it can and cancels the remainder. Fill-or-kill (FOK) requires the full quantity to be filled immediately. The demo has a separate set of limits on visitor orders.
 
@@ -63,6 +62,5 @@ Passing tests gate the native amd64 and arm64 builds. The [workflow](.github/wor
   <img src="assets/diagrams/deployment-flow.png" alt="A failed test stops the workflow. Passing tests start native amd64 and arm64 builds in parallel. Both feed a manifest merge, which gates deployment." width="880">
 </picture>
 
-[Diagram source](assets/diagrams/deployment-flow.html)
 
 [Engine internals](ONBOARDING.md) · [Contributing](CONTRIBUTING.md) · [Recording demos](e2e/README.md) · [MIT license](LICENSE)
