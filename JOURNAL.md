@@ -59,7 +59,7 @@ The README now has separate request/event and release figures, each with a PNG e
 
 ## 2026-09-16 — Resilient throughput regression floor #test #decision
 
-Insulated the performance regression suite against CPU steal and hypervisor jitter on burstable shared-core micro environments. The throughput floor check in perf_test now evaluates the best of three 100k-order trials and sets the baseline floor at 0.40 Mops/s (configurable via OCAML_LOB_THROUGHPUT_FLOOR), preventing false failures when under-provisioned runners experience momentary thread preemption while still reliably guarding against true algorithmic or allocation regressions.
+Shared-core micro environments can lose CPU time to other workloads or hypervisor jitter, making a single throughput run unreliable. The `perf_test` floor now uses the best of three 100k-order trials, with a default floor of 0.40 Mops/s configurable through `OCAML_LOB_THROUGHPUT_FLOOR`. This reduces false failures from brief preemption while retaining a guard against algorithmic or allocation regressions.
 
 ## 2026-09-07 — Seeded local dashboard smoke boundary #test #decision
 
@@ -75,11 +75,11 @@ Bisect coverage now builds and runs the correctness/internal executables directl
 
 ## 2026-08-14: Accessible plain-English documentation update #decision
 
-Updated the README headline, summary tagline, and introduction to explain limit order matching through an accessible exchange engine metaphor. Structured the document to clearly articulate the problem of microsecond-latency trade matching for general audiences before presenting the low-level OCaml 5 allocation-free engine benchmarks.
+Rewrote the README headline, tagline, and introduction to explain limit order matching through an exchange engine metaphor. The introduction gives general readers the problem first, then presents the OCaml 5 allocation-free engine benchmarks.
 
 ## 2026-07-24 — Immediate-Or-Cancel (IOC) and Fill-Or-Kill (FOK) Institutional Order Types #feature #milestone
 
-Expanded the OCaml 5 matching engine's order type capabilities with Immediate-Or-Cancel (IOC) and Fill-Or-Kill (FOK) institutional order types. FOK pre-scans opposing book liquidity via a non-allocating level walk to guarantee full fill or immediate rejection prior to execution; IOC matches available resting liquidity and immediately cancels any remaining unexecuted balance without placing it on the order book. Zero minor/major GC allocation on the hot path remains fully preserved (~0.0033 bytes/order, 18M-38M ops/sec, <1μs p99 latency).
+Added Immediate-Or-Cancel (IOC) and Fill-Or-Kill (FOK) order types to the OCaml 5 matching engine. FOK walks the opposing levels without allocating to check that the order can fill completely before execution; otherwise it rejects the order. IOC matches available resting liquidity and cancels the remainder instead of placing it on the book. The entry records zero minor/major GC allocation on the hot path (~0.0033 bytes/order, 18M-38M ops/sec, <1μs p99 latency).
 
 ## 2026-05-11 — Split frontend to Vercel and backend to Oracle VM with permissive CORS #decision
 
