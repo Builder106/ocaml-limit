@@ -56,7 +56,7 @@ Common allocation sources to watch for:
 - Result records — pre-allocate them as module-level constants (`r_ok`, `r_reject_*` in [lib/engine.ml](lib/engine.ml)).
 - Iteration over `PriceMap`/`Map`rebuilds tree spine on`remove`. Use the doubly-linked level list with lazy-keep instead.
 
-Read [memory/engine_allocation_profile.md](https://github.com/Builder106/ocaml-limit) (project-internal note) or grep for "lazy-keep" / "intrusive DLL" in the engine source for the full story.
+Search the engine source for "lazy-keep" or "intrusive DLL" for implementation context.
 
 ### Use `Gc.minor_words`, not `Gc.stat`
 
@@ -69,13 +69,6 @@ The Dream HTTP server is **not** on the benchmarked path. The hot path ends at `
 - The trade-tape / risk-alert fan-out goes through a bounded ring buffer that per-client SSE handlers drain on a 500 ms tick. **Don't add `Lwt.async (Dream.send …)`anywhere.** A long-standing wedge in this project came from queueing into gluten_lwt's write buffer for a client that subsequently closed — gluten's`write_loop_step` spins on the close path. The ring + per-client serialized drain is the workaround. See [bin/server.ml](bin/server.ml)'s "Fan-out Rings" section for the reasoning.
 
 - The `/events` endpoint uses Server-Sent Events; manual orders POST to `/order`. WebSockets were removed. Before reintroducing `Dream.websocket`, read the history in `bin/server.ml`.
-
-- `SIGUSR1` triggers a diagnostic dump (Printexc callstack + GC stats) to stderr. Useful if the live container ever wedges again:
-
-  ```bash
-  ssh ubuntu@<vm-ip> 'sudo kill -USR1 $(docker inspect --format "{{.State.Pid}}" ocaml_lob)'
-  docker logs --tail 200 ocaml_lob | grep -A 80 "SIGUSR1 dump"
-  ```
 
 ## E2E demos
 
@@ -109,7 +102,6 @@ Open a GitHub issue with:
 - The exact reproduction (a minimal script or `bin/bench.exe` invocation)
 - Expected vs. observed behavior
 - `dune --version`, `ocamlc -version`, OS/arch
-- For runtime wedges on the live demo: include the SIGUSR1 stack dump if you can grab one before restarting the container
 
 ## Out of scope
 
